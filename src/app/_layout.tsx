@@ -33,6 +33,9 @@ export default function RootLayout() {
           <Stack.Protected guard={onboarded}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="food/search" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="food/detail" />
+            <Stack.Screen name="food/quick-add" />
+            <Stack.Screen name="food/custom" />
           </Stack.Protected>
         </Stack>
       ) : null}
