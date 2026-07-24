@@ -5,6 +5,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { MealSection } from '@/components/meal-section';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { WaterCard } from '@/components/water-card';
 import { MEALS, Meal, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { friendlyDate, shiftKey } from '@/lib/dates';
@@ -14,7 +16,7 @@ import { sumEntries, sumExercise, useDiary } from '@/store/diary';
 export default function DiaryScreen() {
   const theme = useTheme();
   const goals = useAuth((s) => s.goals);
-  const { date, day, setDate, removeEntry } = useDiary();
+  const { date, day, setDate, removeEntry, removeExercise, setWaterMl } = useDiary();
 
   const eaten = sumEntries(day.entries);
   const burned = sumExercise(day.exercise);
@@ -55,6 +57,38 @@ export default function DiaryScreen() {
           onRemoveEntry={removeEntry}
         />
       ))}
+
+      <ThemedView type="backgroundElement" style={[styles.card, { borderColor: theme.border }]}>
+        <View style={styles.cardHeader}>
+          <ThemedText type="smallBold">Exercise</ThemedText>
+          <ThemedText type="smallBold" themeColor="textSecondary">
+            {Math.round(burned)} kcal
+          </ThemedText>
+        </View>
+        {day.exercise.map((entry) => (
+          <View key={entry.id} style={[styles.exerciseRow, { borderTopColor: theme.border }]}>
+            <View style={styles.fill}>
+              <ThemedText numberOfLines={1}>{entry.name}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                {entry.minutes} min · {entry.caloriesBurned} kcal
+              </ThemedText>
+            </View>
+            <Pressable hitSlop={8} onPress={() => removeExercise(entry.id)}>
+              <Ionicons name="close-circle-outline" size={20} color={theme.textSecondary} />
+            </Pressable>
+          </View>
+        ))}
+        <Pressable
+          onPress={() => router.push('/exercise/add')}
+          style={[styles.exerciseAdd, { borderTopColor: theme.border }]}>
+          <Ionicons name="add-circle" size={20} color={theme.primary} />
+          <ThemedText type="smallBold" style={{ color: theme.primary }}>
+            Log exercise
+          </ThemedText>
+        </Pressable>
+      </ThemedView>
+
+      <WaterCard waterMl={day.waterMl} goalMl={goals?.waterMl ?? 2000} onChange={setWaterMl} />
     </Screen>
   );
 }
@@ -97,4 +131,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
   },
   cell: { alignItems: 'center', gap: 1 },
+  card: { borderWidth: 1, borderRadius: 16, paddingHorizontal: Spacing.three },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.two + 2,
+  },
+  exerciseRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingVertical: Spacing.two + 2,
+  },
+  exerciseAdd: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingVertical: Spacing.two + 2,
+  },
+  fill: { flex: 1 },
 });
