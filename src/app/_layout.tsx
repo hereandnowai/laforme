@@ -38,6 +38,7 @@ export default function RootLayout() {
             <Stack.Screen name="food/custom" />
             <Stack.Screen name="food/scan" />
             <Stack.Screen name="exercise/add" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="weight/add" options={{ presentation: 'modal' }} />
           </Stack.Protected>
         </Stack>
       ) : null}

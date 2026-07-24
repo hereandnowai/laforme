@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { WaterCard } from '@/components/water-card';
 import { Spacing } from '@/constants/theme';
 import { useDay } from '@/hooks/use-day';
-import { useStreak } from '@/hooks/use-streak';
+import { useStreak } from '@/hooks/use-diary-history';
 import { useTheme } from '@/hooks/use-theme';
 import { todayKey } from '@/lib/dates';
 import { useAuth } from '@/store/auth';
