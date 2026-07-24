@@ -1,56 +1,44 @@
-# Welcome to your Expo app 👋
+# LaForme
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A MyFitnessPal-style calorie & fitness tracker built with **Expo (React Native + TypeScript)** and **Firebase**.
 
-## Get started
+Features: email/password accounts, onboarding with a Mifflin-St Jeor calorie/macro plan, a four-meal food diary, Open Food Facts search + barcode scanning, custom foods & recents, MET-based exercise logging, water tracking, weight trend + calorie charts, streaks, and optional daily reminders.
 
-1. Install dependencies
+## Setup (one time, ~5 min)
 
-   ```bash
+1. **Create a Firebase project** at [console.firebase.google.com](https://console.firebase.google.com) (free Spark plan):
+   - **Build → Authentication → Get started → Email/Password → Enable.**
+   - **Build → Firestore Database → Create database** (production mode, any region).
+   - Firestore → **Rules** tab → paste the contents of [`firestore.rules`](firestore.rules) → Publish.
+   - **Project settings (gear) → General → Your apps → Web app (`</>`) → Register.** Copy the config values.
+2. **Configure the app:**
+   ```sh
+   cp .env.example .env   # then paste the Firebase config values into .env
    npm install
    ```
 
-2. Start the app
+## Run
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Scan the QR code with **Expo Go** (iOS/Android) or press `i` / `a` for a simulator/emulator.
 
-### Other setup steps
+> Android note: scheduled notifications don't fire inside Expo Go — use a development build (`npx expo run:android`) if you want reminders on Android. Everything else works in Expo Go.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Tests
 
-## Learn more
+```sh
+npm test          # goal engine, streaks, MET formula, food normalization
+npx tsc --noEmit  # type check
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Architecture
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `src/app/` — Expo Router screens: `(auth)`, `(onboarding)`, `(tabs)` (Dashboard / Diary / Progress / More), plus `food/`, `exercise/`, `weight/`, `settings/` flows.
+- `src/logic/` — pure, unit-tested domain logic (goals, streaks, METs).
+- `src/api/openFoodFacts.ts` — food search + barcode lookup (no API key needed).
+- `src/store/` — zustand stores bridging Firebase (auth/user doc, diary day, foods).
+- `src/hooks/` — Firestore-backed live data (day summaries, history, weights).
+- Firestore layout: `users/{uid}` (profile + goals) with subcollections `diary/{YYYY-MM-DD}`, `customFoods`, `recentFoods`, `weights/{YYYY-MM-DD}`.

@@ -31,6 +31,7 @@
           "cameraPermission": "LaForme uses the camera to scan food barcodes."
         }
       ],
+      "expo-notifications",
       [
         "expo-splash-screen",
         {
