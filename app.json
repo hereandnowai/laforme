@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "laforme-scaffold",
-    "slug": "laforme-scaffold",
+    "name": "LaForme",
+    "slug": "laforme",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "laformescaffold",
+    "scheme": "laforme",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

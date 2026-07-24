@@ -9,20 +9,52 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
+    text: '#111417',
+    background: '#F7F8FA',
+    backgroundElement: '#FFFFFF',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    border: '#E4E6EA',
+    primary: '#1B9C85',
+    onPrimary: '#FFFFFF',
+    primarySoft: '#DCF2EE',
+    danger: '#D64545',
+    protein: '#E8663C',
+    carbs: '#3F8EFC',
+    fat: '#9B5DE5',
+    water: '#38BDF8',
+    streak: '#F59E0B',
+    track: '#E9EBEE',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
+    text: '#F2F3F5',
+    background: '#0C0E10',
+    backgroundElement: '#1A1D21',
     backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    textSecondary: '#A6ABB3',
+    border: '#2A2E33',
+    primary: '#2FB89F',
+    onPrimary: '#06231D',
+    primarySoft: '#123C34',
+    danger: '#E06A6A',
+    protein: '#EF7E58',
+    carbs: '#5EA2FF',
+    fat: '#B07DF0',
+    water: '#4CC5F5',
+    streak: '#FBB03B',
+    track: '#24282D',
   },
 } as const;
+
+/** Meal ordering + labels used across diary, search, and dashboard. */
+export const MEALS = ['breakfast', 'lunch', 'dinner', 'snacks'] as const;
+export type Meal = (typeof MEALS)[number];
+export const MealLabels: Record<Meal, string> = {
+  breakfast: 'Breakfast',
+  lunch: 'Lunch',
+  dinner: 'Dinner',
+  snacks: 'Snacks',
+};
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
