@@ -1,8 +1,8 @@
-import { collection, documentId, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { collection, documentId, onSnapshot, query, where } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 
 import { db } from '@/lib/firebase';
-import { todayKey } from '@/lib/dates';
+import { shiftKey, todayKey } from '@/lib/dates';
 import { computeStreak } from '@/logic/streaks';
 import { useAuth } from '@/store/auth';
 import { DiaryEntry } from '@/types/models';
@@ -24,10 +24,11 @@ export function useDiaryHistory(): DiaryHistory {
 
   useEffect(() => {
     if (!uid) return;
+    // Date-keyed doc IDs let us range-scan ascending — no composite index needed
+    // (descending orderBy on documentId() would require one).
     const q = query(
       collection(db, 'users', uid, 'diary'),
-      orderBy(documentId(), 'desc'),
-      limit(90),
+      where(documentId(), '>=', shiftKey(todayKey(), -89)),
     );
     return onSnapshot(q, (snap) => {
       const loggedDays = new Set<string>();
