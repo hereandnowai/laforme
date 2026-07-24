@@ -1,20 +1,40 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { useAuth } from '@/store/auth';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const { initializing, user, profile, profileLoading, init } = useAuth();
+
+  useEffect(() => init(), [init]);
+
+  // Until auth + user doc resolve, render nothing behind the splash overlay.
+  const ready = !initializing && (!user || !profileLoading);
+  const signedIn = !!user;
+  const onboarded = signedIn && !!profile;
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AnimatedSplashOverlay />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-      </Stack>
+      {ready ? (
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Protected guard={!signedIn}>
+            <Stack.Screen name="(auth)" />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn && !onboarded}>
+            <Stack.Screen name="(onboarding)" />
+          </Stack.Protected>
+          <Stack.Protected guard={onboarded}>
+            <Stack.Screen name="(tabs)" />
+          </Stack.Protected>
+        </Stack>
+      ) : null}
     </ThemeProvider>
   );
 }
