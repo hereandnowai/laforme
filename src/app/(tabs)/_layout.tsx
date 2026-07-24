@@ -1,10 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { useEffect } from 'react';
 
 import { useTheme } from '@/hooks/use-theme';
+import { startDiaryListener, stopDiaryListener } from '@/store/diary';
 
 export default function TabsLayout() {
   const theme = useTheme();
+
+  // Tabs only mount for signed-in, onboarded users — safe to start Firestore listeners.
+  useEffect(() => {
+    startDiaryListener();
+    return stopDiaryListener;
+  }, []);
 
   return (
     <Tabs
