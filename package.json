@@ -40,8 +40,9 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/react": "~19.2.2",
-    "jest": "^29.7.0",
-    "jest-expo": "^57.0.2",
+    "babel-jest": "^30.4.1",
+    "babel-preset-expo": "^57.0.4",
+    "jest": "^30.4.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -51,13 +52,26 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "test": "jest"
+    "test": "NODE_OPTIONS=\"--localstorage-file=${TMPDIR:-/tmp}/laforme-jest-ls\" jest"
   },
   "private": true,
   "jest": {
-    "preset": "jest-expo",
+    "testEnvironment": "node",
     "testMatch": [
-      "**/*.test.ts"
-    ]
+      "**/src/**/*.test.ts"
+    ],
+    "transform": {
+      "^.+\\.(js|ts|tsx)$": [
+        "babel-jest",
+        {
+          "presets": [
+            "babel-preset-expo"
+          ]
+        }
+      ]
+    },
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    }
   }
 }
