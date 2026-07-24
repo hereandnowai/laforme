@@ -114,6 +114,11 @@ export default function FoodSearchScreen() {
       />
       <View style={styles.footer}>
         <Button
+          title="Scan"
+          style={styles.fill}
+          onPress={() => router.push({ pathname: '/food/scan', params: { meal, date } })}
+        />
+        <Button
           title="Quick add"
           variant="secondary"
           style={styles.fill}

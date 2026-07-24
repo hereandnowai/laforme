@@ -36,6 +36,7 @@ export default function RootLayout() {
             <Stack.Screen name="food/detail" />
             <Stack.Screen name="food/quick-add" />
             <Stack.Screen name="food/custom" />
+            <Stack.Screen name="food/scan" />
           </Stack.Protected>
         </Stack>
       ) : null}
