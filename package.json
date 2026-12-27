@@ -51,7 +51,6 @@
     "lint": "expo lint",
     "test": "NODE_OPTIONS=\"--localstorage-file=${TMPDIR:-/tmp}/laforme-jest-ls\" jest"
   },
-  "private": true,
   "jest": {
     "testEnvironment": "node",
     "testMatch": [
